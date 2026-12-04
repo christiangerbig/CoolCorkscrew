@@ -3195,9 +3195,9 @@ sine_table_512
 
 	INCLUDE "music-tracker/pt-temp-channel-data-tables.i"
 
-	INCLUDE "music-tracker/pt-sample-starts-table.i"
+	INCLUDE "music-tracker/pt-sample-index-table.i"
 
-	INCLUDE "music-tracker/pt-finetune-starts-table.i"
+	INCLUDE "music-tracker/pt-finetune-index-table.i"
 
 
 ; Horiz-Scaling-Image
