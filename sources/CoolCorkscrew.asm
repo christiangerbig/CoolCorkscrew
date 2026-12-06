@@ -2715,15 +2715,9 @@ image_fader_in_skip
 	ADDF.W	ifi_rgb8_fader_center,d0
 	lea	pf1_rgb8_color_table+(if_rgb8_color_table_offset*LONGWORD_SIZE)(pc),a0 ; colors buffer
 	lea	ifi_rgb8_color_table+(if_rgb8_color_table_offset*LONGWORD_SIZE)(pc),a1 ; destination colors
-	move.w	d0,a5			; increase/decrease blue
-	swap	d0
-	clr.w	d0			; R80000
-	move.l	d0,a2			; increase/decrease red
-	lsr.l	#8,d0			; 00G800
-	move.l	d0,a4			; increase/decrease green
 	MOVEF.W if_rgb8_colors_number-1,d7
-	bsr	if_rgb8_fader_loop
-	move.w	d6,if_rgb8_colors_counter(a3) ; fader finished ?
+	bsr	if_rgb8_fader
+	move.w	d0,if_rgb8_colors_counter(a3) ; fader finished ?
 	bne.s	image_fader_in_quit
 	move.w	#FALSE,ifi_rgb8_active(a3)
 image_fader_in_quit
@@ -2752,15 +2746,9 @@ image_fader_out_skip
 	ADDF.W	ifo_rgb8_fader_center,d0
 	lea	pf1_rgb8_color_table+(if_rgb8_color_table_offset*LONGWORD_SIZE)(pc),a0 ; colors buffer
 	lea	ifo_rgb8_color_table+(if_rgb8_color_table_offset*LONGWORD_SIZE)(pc),a1 ; destination colors
-	move.w	d0,a5			; increase/decrease blue
-	swap	d0
-	clr.w	d0			; R80000
-	move.l	d0,a2			; increase/decrease red
-	lsr.l	#8,d0			; 00G800
-	move.l	d0,a4			; increase/decrease green
 	MOVEF.W if_rgb8_colors_number-1,d7
-	bsr.s	if_rgb8_fader_loop
-	move.w	d6,if_rgb8_colors_counter(a3) ; fader finished ?
+	bsr.s	if_rgb8_fader
+	move.w	d0,if_rgb8_colors_counter(a3) ; fader finished ?
 	bne.s	image_fader_out_quit
 	move.w	#FALSE,ifo_rgb8_active(a3)
 image_fader_out_quit
@@ -2793,15 +2781,9 @@ sprite_fader_in_skip
 	ADDF.W	sprfi_rgb8_fader_center,d0
 	lea	spr_rgb8_color_table+(sprf_rgb8_color_table_offset*LONGWORD_SIZE)(pc),a0 ; colors buffer
 	lea	sprfi_rgb8_color_table+(sprf_rgb8_color_table_offset*LONGWORD_SIZE)(pc),a1 ; destination colors
-	move.w	d0,a5			; increase/decrease blue
-	swap	d0
-	clr.w	d0			; R80000
-	move.l	d0,a2			; increase/decrease red
-	lsr.l	#8,d0			; 00G800
-	move.l	d0,a4			; increase/decrease green
 	MOVEF.W sprf_rgb8_colors_number-1,d7
-	bsr	if_rgb8_fader_loop
-	move.w	d6,sprf_rgb8_colors_counter(a3) ; fader finished ?
+	bsr	if_rgb8_fader
+	move.w	d0,sprf_rgb8_colors_counter(a3) ; fader finished ?
 	bne.s	sprite_fader_in_quit
 	move.w	#FALSE,sprfi_rgb8_active(a3)
 sprite_fader_in_quit
@@ -2830,15 +2812,9 @@ sprite_fader_out_skip
 	ADDF.W	sprfo_rgb8_fader_center,d0
 	lea	spr_rgb8_color_table+(sprf_rgb8_color_table_offset*LONGWORD_SIZE)(pc),a0 ; colors buffer
 	lea	sprfo_rgb8_color_table+(sprf_rgb8_color_table_offset*LONGWORD_SIZE)(pc),a1 ; destination colors
-	move.w	d0,a5			; increase/decrease blue
-	swap	d0
-	clr.w	d0			; R80000
-	move.l	d0,a2			; increase/decrease red
-	lsr.l	#8,d0			; 00G800
-	move.l	d0,a4			; increase/decrease green
 	MOVEF.W sprf_rgb8_colors_number-1,d7
-	bsr	if_rgb8_fader_loop
-	move.w	d6,sprf_rgb8_colors_counter(a3) ; fader finished ?
+	bsr	if_rgb8_fader
+	move.w	d0,sprf_rgb8_colors_counter(a3) ; fader finished ?
 	bne.s	sprite_fader_out_quit
 	move.w	#FALSE,sprfo_rgb8_active(a3)
 sprite_fader_out_quit
@@ -2869,15 +2845,9 @@ rgb8_bar_fader_in_skip
 	ADDF.W	bfi_rgb8_fader_center,d0
 	lea	bf_rgb8_color_cache+(bf_rgb8_color_table_offset*LONGWORD_SIZE)(pc),a0 ; colors buffer
 	lea	bfi_rgb8_color_table+(bf_rgb8_color_table_offset*LONGWORD_SIZE)(pc),a1 ; destination colors
-	move.w	d0,a5		`	; increase/decrease blue
-	swap	d0
-	clr.w	d0			; R80000
-	move.l	d0,a2			; increase/decrease red
-	lsr.l	#8,d0			; 00G800
-	move.l	d0,a4			; increase/decrease green
 	MOVEF.W bf_rgb8_colors_number-1,d7
-	bsr	if_rgb8_fader_loop
-	move.w	d6,bf_rgb8_colors_counter(a3) ; fader finished ?
+	bsr	if_rgb8_fader
+	move.w	d0,bf_rgb8_colors_counter(a3) ; fader finished ?
 	bne.s	rgb8_bar_fader_in_quit
 	move.w	#FALSE,bfi_rgb8_active(a3)
 rgb8_bar_fader_in_quit
@@ -2906,15 +2876,9 @@ rgb8_bar_fader_out_skip
 	ADDF.W	bfo_rgb8_fader_center,d0
 	lea	bf_rgb8_color_cache+(bf_rgb8_color_table_offset*LONGWORD_SIZE)(pc),a0 ; colors buffer
 	lea	bfo_rgb8_color_table+(bf_rgb8_color_table_offset*LONGWORD_SIZE)(pc),a1 ; destination colors
-	move.w	d0,a5			; increase/decrease blue
-	swap	d0
-	clr.w	d0			; R80000
-	move.l	d0,a2			; increase/decrease red
-	lsr.l	#8,d0			; 00G800
-	move.l	d0,a4			; increase/decrease green
 	MOVEF.W bf_rgb8_colors_number-1,d7
-	bsr	if_rgb8_fader_loop
-	move.w	d6,bf_rgb8_colors_counter(a3) ; fader finished ?
+	bsr	if_rgb8_fader
+	move.w	d0,bf_rgb8_colors_counter(a3) ; fader finished ?
 	bne.s	rgb8_bar_fader_out_quit
 	move.w	#FALSE,bfo_rgb8_active(a3)
 rgb8_bar_fader_out_quit
